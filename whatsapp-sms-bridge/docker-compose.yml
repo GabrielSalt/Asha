@@ -1,0 +1,17 @@
+services:
+  bridge:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOST: "0.0.0.0"
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/chromium
+      PUPPETEER_SKIP_DOWNLOAD: "1"
+    ports:
+      - "8787:8787"
+    volumes:
+      - bridge-data:/app/data
+    shm_size: "1gb"
+
+volumes:
+  bridge-data:
