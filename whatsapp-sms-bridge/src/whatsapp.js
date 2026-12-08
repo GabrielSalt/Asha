@@ -95,8 +95,8 @@ export async function createRealWhatsApp({ authDir, onMessage, onCall }) {
 
   client.on("qr", (qr) => {
     console.log("Scan this QR in WhatsApp (Linked devices) on the phone that owns the session:");
+    console.log("WHATSAPP_QR " + qr);
     if (qrcode?.generate) qrcode.generate(qr, { small: true });
-    else console.log(qr);
   });
   client.on("ready", () => console.log("WhatsApp ready"));
   client.on("auth_failure", () => console.log("WhatsApp auth failed"));

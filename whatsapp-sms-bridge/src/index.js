@@ -70,7 +70,6 @@ const server = createHttpServer({
   onMockCall: config.waMock ? mockCall : null,
 });
 
-await wa.start();
 await new Promise((resolve) => server.listen(config.port, config.host, resolve));
 console.log(`Listening on http://${config.host}:${config.port}`);
 console.log("Commands: list / r id text / r text / n num text");
@@ -79,3 +78,10 @@ const timer = setInterval(() => {
   bridge.flushReassembly().catch(() => {});
 }, 5000);
 timer.unref?.();
+
+try {
+  await wa.start();
+} catch (err) {
+  console.log("WhatsApp failed to start");
+  console.log(err);
+}
